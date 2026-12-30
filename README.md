@@ -226,6 +226,43 @@ Options:
 | Whole folders, sub-folders too | no | yes |
 | MCP server | yes | no |
 
+## Heading paths on every chunk
+
+Every chunk records the headings above it in `heading_path`, plus its heading level, anchor and start and end line numbers. That way a search result or an AI answer can say which section a chunk came from, even when the chunk itself is short.
+
+Sample file: `tests/fixtures/guide.md` from this repo. Output of a real run of `md-chunk-lite tests/fixtures/guide.md -o -` (long text shortened with ...):
+
+```json
+{"heading_path": [], "heading_level": 0, "anchor": "", "start_line": 6, "end_line": 6, "text": "Welcome! This guide helps you start a small garden."}
+{"heading_path": ["Garden Guide", "Tools"], "heading_level": 2, "anchor": "tools", "start_line": 10, "end_line": 12, "text": "## Tools\n\nYou need a shovel, a rake and gloves."}
+{"heading_path": ["Garden Guide", "Planting", "Tomatoes"], "heading_level": 3, "anchor": "tomatoes", "start_line": 16, "end_line": 24, "text": "### Tomatoes\n\nPlant tomatoes after the last frost. ..."}
+{"heading_path": ["Garden Guide", "Planting", "Beans"], "heading_level": 3, "anchor": "beans", "start_line": 26, "end_line": 27, "text": "### Beans\nBeans grow fast."}
+{"heading_path": ["Garden Guide", "Watering"], "heading_level": 2, "anchor": "watering", "start_line": 29, "end_line": 32, "text": "Watering\n--------\n\nWater in the morning."}
+{"heading_path": ["Garden Guide", "Planting"], "heading_level": 2, "anchor": "planting-1", "start_line": 34, "end_line": 36, "text": "## Planting\n\nA second section with the same name."}
+{"heading_path": ["Garden Guide", "Empty heading only", "Child of empty"], "heading_level": 3, "anchor": "child-of-empty", "start_line": 40, "end_line": 42, "text": "### Child of empty\n\nText under the child."}
+```
+
+The other fields (`id`, `source`, `index`, `part`, `parts`, `chars`) are left out here to keep it short. Notes from this run:
+
+- Text before the first heading gets an empty `heading_path`.
+- Underlined headings like `Watering` are found too, and the path goes back up to `Garden Guide` after the deeper `Beans` section.
+- Two sections with the same name get different anchors (`planting-1`).
+- A heading with no text of its own, like `Empty heading only`, still shows in the path of the chunks under it.
+- `--prefix-path` also writes the path at the start of each chunk's text, like `Garden Guide > Planting > Tomatoes`.
+
+## Install size and dependencies
+
+| Tool (version installed) | Install size on disk | Packages installed |
+| --- | --- | --- |
+| md-chunk-lite 1.2.1 | 14 MB | 1 (no dependencies) |
+| doc2md-lite 1.3.1 | 76 MB | 12 |
+| camelot-py 2.3.0 | 394 MB | 14 |
+| markitdown[all] 0.1.10 | 398 MB | 52 |
+| marker-pdf 2.2.1 | 722 MB | 67 |
+| docling 2.159.2 | 6.5 GB | 127 |
+
+How we measured (Dec 29, 2026, Debian GNU/Linux 13, Python 3.13.5, x86-64): each tool was installed on its own with `pip install --no-cache-dir` into a fresh virtual environment. "Install size" is `du -sh` of that environment's `site-packages` folder, and "Packages installed" is the number of lines from `pip list`, not counting pip itself. Both numbers include pip's own files in the folder (about 14 MB), which is why md-chunk-lite shows 14 MB even though it has no dependencies. Sizes cover installed packages only, not models that some tools download the first time they run. On Linux, docling's default install pulls in GPU (CUDA) builds of PyTorch, which is most of its size. The bigger tools do more than ours: they read more file types, and some use AI models for layout and OCR. Our tools are small and focused on one job each.
+
 ## Other good free tools
 
 Pick what fits you. If you already use LangChain, its `MarkdownHeaderTextSplitter` also splits by heading. [Chonkie](https://github.com/feyninc/chonkie) and [semchunk](https://github.com/isaacus-dev/semchunk) split any text by token count. md-chunk-lite is small, MIT, has no AI or tokenizer parts, gives you line numbers and anchors, and has an MCP server built in.

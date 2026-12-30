@@ -2,6 +2,10 @@
 
 What changed in md-chunk-lite, newest first.
 
+## 1.2.2 - 2026-12-29
+
+- README: new "Heading paths on every chunk" section with a real output sample, and an "Install size and dependencies" comparison measured on Dec 29, 2026. No code changes.
+
 ## 1.2.1 - 2026-12-29
 
 - README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.
