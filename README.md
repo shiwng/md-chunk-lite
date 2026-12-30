@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# md-chunk-lite
+# md-chunk-lite: Markdown chunker for RAG
 
 <!-- tbt-top-cta -->
 [![Run it hosted, no install](https://img.shields.io/badge/Run%20it%20hosted-no%20install-0b7285?style=for-the-badge)](https://apify.com/tidybytetools/markdown-rag-chunker?ref=readme_top_button)
@@ -22,10 +22,11 @@
 [![Version](https://img.shields.io/github/v/release/tidybytetools/md-chunk-lite?label=version)](https://github.com/tidybytetools/md-chunk-lite/releases)
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/markdown-rag-chunker)](https://apify.com/tidybytetools/markdown-rag-chunker?ref=readme)
 [![PyPI](https://img.shields.io/pypi/v/md-chunk-lite)](https://pypi.org/project/md-chunk-lite/)
+[![Downloads](https://img.shields.io/pypi/dm/md-chunk-lite)](https://pypi.org/project/md-chunk-lite/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/md-chunk-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/md-chunk-lite)
 [![Glama](https://glama.ai/mcp/servers/tidybytetools/md-chunk-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/md-chunk-lite)
 
-🌐 [English](README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+🌐 [English](https://github.com/tidybytetools/md-chunk-lite/blob/main/README.md) · [日本語](https://github.com/tidybytetools/md-chunk-lite/blob/main/README.ja.md) · [简体中文](https://github.com/tidybytetools/md-chunk-lite/blob/main/README.zh-CN.md) · [Español](https://github.com/tidybytetools/md-chunk-lite/blob/main/README.es.md) · [Português (Brasil)](https://github.com/tidybytetools/md-chunk-lite/blob/main/README.pt-BR.md)
 
 Free tool that splits Markdown into chunks by heading. Every chunk knows its heading path and the line numbers it came from.
 
@@ -41,6 +42,15 @@ Need it in the cloud with no install? The pay-per-use version is on [Apify](http
 - Your files are PDF, Word or HTML. This tool reads Markdown and text only.
 
 **Alternative to:** LangChain `MarkdownHeaderTextSplitter`, Chonkie and semchunk, for the heading-based case. It has no AI or tokenizer parts unless you ask for exact token counts.
+
+## Quickstart (about 10 seconds)
+
+```bash
+pip install md-chunk-lite
+md-chunk-lite guide.md -o -   # JSON Lines chunks on screen
+```
+
+The output of a real run is in the example below.
 
 ## Example
 
@@ -339,6 +349,12 @@ python3 -m unittest discover -s tests
 ```
 
 The MCP tests are skipped if `mcp` is not installed.
+
+## Use it hosted / no install
+
+- **Free web tool, no install:** [Free Markdown chunker in your browser](https://tidybytetools.com/tools/markdown-chunker/). It runs in your browser.
+- **Hosted API on Apify, no install:** [Markdown Chunker for RAG on Apify](https://apify.com/tidybytetools/markdown-rag-chunker?ref=readme). Split Markdown into RAG chunks in the cloud, with no install.
+- **Local and free:** this package, on your own computer.
 
 ## FAQ
 

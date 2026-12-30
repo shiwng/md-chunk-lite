@@ -2,6 +2,11 @@
 
 What changed in md-chunk-lite, newest first.
 
+## 1.2.1 - 2026-12-29
+
+- README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.
+- PyPI metadata: added project URLs for the free web tool and the Apify version, more keywords, and a Python 3.14 classifier. No code changes.
+
 ## 1.2.0 - 2026-12-15
 
 - **A real token budget.** New `max_tokens` (`--max-tokens`) is enforced. In our benchmark, with the default 2000-character setting, 24.5% of chunks went over 512 tokens (the biggest had 872). With `max_tokens=512` none do, and no code block or table is broken. Tables that are too big are split by rows with the header row repeated. Code that is too big is split at line ends with the fence reopened and its language kept. Each chunk gets a `tokens` count.
