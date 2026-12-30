@@ -89,6 +89,12 @@ class Parsing(unittest.TestCase):
         self.assertEqual((s["title"], s["heading_path"], s["anchor"]),
                          ("Install steps", ["Guide", "Install steps"], "install"))
 
+    def test_explicit_anchor_prefers_exact_case(self):
+        text = "# Upper {#API}\n\nFirst.\n\n# Lower {#api}\n\nSecond."
+        self.assertEqual(m.get_section(text, anchor="#API")["title"], "Upper")
+        self.assertEqual(m.get_section(text, anchor="#api")["title"], "Lower")
+        self.assertEqual(m.get_section(text, anchor="#Api")["matches"], 2)
+
     def test_heading_attributes_only_at_the_end(self):
         text = (
             "## No attribute\n\nA\n\n"

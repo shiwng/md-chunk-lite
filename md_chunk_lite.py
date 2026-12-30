@@ -564,11 +564,13 @@ def outline(text):
 
 
 def get_section(text, heading="", anchor="", include_subsections=True):
-    """Return one section by its anchor or heading title (not case sensitive)."""
+    """Return one section by anchor (exact first) or case-insensitive heading title."""
     lines, secs, _ = sections(text)
     heads = [s for s in secs if s["level"]]
     if anchor:
-        found = [s for s in heads if s["anchor"].lower() == anchor.lstrip("#").lower()]
+        want = anchor.lstrip("#")
+        found = ([s for s in heads if s["anchor"] == want] or
+                 [s for s in heads if s["anchor"].lower() == want.lower()])
     elif heading:
         want = " ".join(_clean_title(heading.lstrip("#").strip()).split()).lower()
         found = [s for s in heads if s["title"].lower() == want]
